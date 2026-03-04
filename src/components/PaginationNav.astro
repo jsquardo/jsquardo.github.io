@@ -1,0 +1,51 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  basePath?: string;
+}
+
+const { currentPage, totalPages, basePath = '/blog' } = Astro.props;
+const pageUrl = (page: number) => (page === 1 ? basePath : `${basePath}/page/${page}`);
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+<nav aria-label="Pagination" class="mt-10 space-y-4">
+  <ol class="font-body flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    <li><a href={basePath} class="hover:text-foreground">Blog</a></li>
+    <li>/</li>
+    <li class="text-foreground">Page {currentPage}</li>
+  </ol>
+
+  <div class="flex flex-wrap items-center gap-2">
+    {currentPage > 1 ? (
+      <a href={pageUrl(currentPage - 1)} class="glass-card font-body rounded-md px-3 py-1.5 text-sm hover:border-primary/50 hover:text-primary">
+        Newer
+      </a>
+    ) : (
+      <span class="font-body rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground">Newer</span>
+    )}
+
+    {pages.map((page) => (
+      <a
+        href={pageUrl(page)}
+        aria-current={page === currentPage ? 'page' : undefined}
+        class={`font-body rounded-md border px-3 py-1.5 text-sm ${
+          page === currentPage
+            ? 'border-primary bg-primary text-primary-foreground'
+            : 'glass-card hover:border-primary/50 hover:text-primary'
+        }`}
+      >
+        {page}
+      </a>
+    ))}
+
+    {currentPage < totalPages ? (
+      <a href={pageUrl(currentPage + 1)} class="glass-card font-body rounded-md px-3 py-1.5 text-sm hover:border-primary/50 hover:text-primary">
+        Older
+      </a>
+    ) : (
+      <span class="font-body rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground">Older</span>
+    )}
+  </div>
+</nav>

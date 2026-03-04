@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogList from '@/components/BlogList.astro';
+import PaginationNav from '@/components/PaginationNav.astro';
+
+const perPage = 10;
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const totalPages = Math.max(1, Math.ceil(allPosts.length / perPage));
+
+export async function getStaticPaths() {
+  const perPage = 10;
+  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const pageCount = Math.max(1, Math.ceil(posts.length / perPage));
+
+  if (pageCount <= 1) {
+    return [];
+  }
+
+  return Array.from({ length: pageCount - 1 }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: {
+        page,
+        posts: posts.slice((page - 1) * perPage, page * perPage),
+        totalPages: pageCount,
+      },
+    };
+  });
+}
+
+const { page, posts } = Astro.props;
+
+if (Number(page) < 2 || Number(page) > totalPages) {
+  return Astro.redirect('/blog');
+}
+---
+
+<BaseLayout title={`Blog - Page ${page}`} description={`Blog archive page ${page} of ${totalPages}.`}>
+  <section class="space-y-8">
+    <h1 class="font-heading text-5xl font-bold tracking-tight md:text-6xl">Blog</h1>
+    <BlogList posts={posts} />
+    <PaginationNav currentPage={Number(page)} totalPages={totalPages} basePath="/blog" />
+  </section>
+</BaseLayout>

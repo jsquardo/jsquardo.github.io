@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+---
+
+<BaseLayout title="Projects" description="Projects built by Johnny Squardo.">
+  <section class="space-y-8">
+    <h1 class="font-heading text-4xl font-bold tracking-tight md:text-5xl">Projects</h1>
+    <ul class="space-y-6">
+      {projects.map((project) => (
+        <li class="glass-card space-y-2 rounded-lg p-5 transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_0_28px_var(--space-coral-glow)]">
+          <h2 class="font-heading text-2xl font-semibold tracking-tight">{project.data.title}</h2>
+          <p class="font-body text-sm text-muted-foreground">{project.data.description}</p>
+          {project.data.tags && <p class="font-body text-xs text-muted-foreground">{project.data.tags.join(', ')}</p>}
+          <nav class="flex flex-wrap items-center gap-4 pt-1">
+            {project.data.repoUrl && (
+              <a class="font-body text-sm underline-offset-4 hover:underline" href={project.data.repoUrl}>GitHub</a>
+            )}
+            {project.data.demoUrl && (
+              <a class="font-body text-sm underline-offset-4 hover:underline" href={project.data.demoUrl}>Demo</a>
+            )}
+          </nav>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

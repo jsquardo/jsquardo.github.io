@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit = 5 } = Astro.props;
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, limit);
+---
+
+<section class="mt-16 space-y-6">
+  <div class="flex items-center justify-between gap-4">
+    <h2 class="font-heading text-3xl font-bold tracking-tight md:text-4xl">Blog</h2>
+    <a href="/blog" class="font-body text-sm font-medium text-muted-foreground transition hover:text-foreground">
+      View all posts
+    </a>
+  </div>
+
+  <ul class="list-disc space-y-3 pl-6 marker:text-primary">
+    {posts.map((post) => (
+      <li class="text-xl">
+        <a
+          href={`/blog/${post.id}`}
+          class="font-body text-foreground underline-offset-4 transition hover:text-accent hover:underline"
+        >
+          {post.data.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

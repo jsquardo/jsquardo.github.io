@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="space-y-8">
+  {posts.map((post) => (
+    <li class="glass-card space-y-3 rounded-lg p-6 transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_0_28px_var(--space-coral-glow)]">
+      <a href={`/blog/${post.id}`} class="font-heading text-[1.75rem] font-semibold tracking-tight text-foreground transition hover:underline md:text-[1.9rem]">
+        {post.data.title}
+      </a>
+      <p class="font-body text-base text-foreground/85">{post.data.description}</p>
+      <time class="font-body block text-sm text-foreground/75" datetime={post.data.pubDate.toISOString()}>
+        {post.data.pubDate.toLocaleDateString()}
+      </time>
+    </li>
+  ))}
+</ul>
