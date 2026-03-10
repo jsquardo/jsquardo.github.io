@@ -40,8 +40,8 @@ if (Number(page) < 2 || Number(page) > totalPages) {
 ---
 
 <BaseLayout title={`Blog - Page ${page}`} description={`Blog archive page ${page} of ${totalPages}.`}>
-  <section class="space-y-8">
-    <h1 class="font-heading text-5xl font-bold tracking-tight md:text-6xl">Blog</h1>
+  <section>
+    <h1 class="section-label">// journal archive</h1>
     <BlogList posts={posts} />
     <PaginationNav currentPage={Number(page)} totalPages={totalPages} basePath="/blog" />
   </section>

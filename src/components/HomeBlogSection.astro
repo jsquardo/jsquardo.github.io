@@ -1,34 +1,45 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
+import { formatDate } from "@/lib/formatDate";
 
 interface Props {
   limit?: number;
 }
 
 const { limit = 5 } = Astro.props;
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, limit);
 ---
 
-<section class="mt-16 space-y-6">
-  <div class="flex items-center justify-between gap-4">
-    <h2 class="font-heading text-3xl font-bold tracking-tight md:text-4xl">Blog</h2>
-    <a href="/blog" class="font-body text-sm font-medium text-muted-foreground transition hover:text-foreground">
-      View all posts
-    </a>
+<section id="journal">
+  <h1 class="home-title">Blog</h1>
+  <h2 class="section-label">// blog</h2>
+
+  <div class="timeline">
+    {
+      posts.map((post) => (
+        <article class="entry">
+          <div class="entry-marker" />
+          <div>
+            <span class="entry-day">
+              {formatDate(post.data.pubDate)}
+            </span>
+            <h3 class="entry-title">
+              <a
+                href={`/blog/${post.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="entry-body">{post.data.description}</p>
+          </div>
+        </article>
+      ))
+    }
   </div>
 
-  <ul class="list-disc space-y-3 pl-6 marker:text-primary">
-    {posts.map((post) => (
-      <li class="text-xl">
-        <a
-          href={`/blog/${post.id}`}
-          class="font-body text-foreground underline-offset-4 transition hover:text-accent hover:underline"
-        >
-          {post.data.title}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <a href="/blog" class="list-link">view all posts</a>
 </section>

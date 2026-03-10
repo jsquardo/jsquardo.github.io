@@ -12,8 +12,8 @@ const totalPages = Math.max(1, Math.ceil(allPosts.length / perPage));
 ---
 
 <BaseLayout title="Blog" description="All blog posts by Johnny Squardo.">
-  <section class="space-y-8">
-    <h1 class="font-heading text-5xl font-bold tracking-tight md:text-6xl">Blog</h1>
+  <section>
+    <h1 class="section-label">// journal archive</h1>
     <BlogList posts={posts} />
     <PaginationNav currentPage={1} totalPages={totalPages} basePath="/blog" />
   </section>
