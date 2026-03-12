@@ -8,6 +8,7 @@ tags:
   - benchmarking
   - open-source
   - dev-blog
+  - phageq
 draft: false
 ---
 
@@ -15,7 +16,7 @@ draft: false
 
 Most side projects start because you want to build something useful, learn a new stack, or scratch some itch.
 
-phageq started because I wanted to watch an AI agent make engineering decisions in public.
+[phageq](https://phage.pw/) started because I wanted to watch an AI agent make engineering decisions in public.
 
 On the surface, **phageq** is a TypeScript task queue. But that is only half the project. The part I actually care about most is the process: how an autonomous agent chooses what to improve, what it ignores, what it overvalues, and what kinds of instincts start to show up when it is left alone with a codebase and a goal.
 
